@@ -1,7 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import Header from '../../components/Header';
 import SectionLabel from '../../components/SectionLabel';
 import SplitSection from '../../components/SplitSection';
 import ContactTrigger from '../../components/ContactTrigger';
@@ -9,8 +8,6 @@ import ContactTrigger from '../../components/ContactTrigger';
 export default function SectorsPage() {
     return (
         <div className="min-h-screen bg-white font-sans text-slate-900">
-            <Header />
-
             <main>
                 {/* S1: HERO - Institutionally Restrained */}
                 <section className="

@@ -1,8 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
 import Card from '../../components/Card';
 import SectionLabel from '../../components/SectionLabel';
 import SplitSection from '../../components/SplitSection';
@@ -12,8 +10,6 @@ import TrainingTicker from '../../components/TrainingTicker';
 export default function TrainingPage() {
     return (
         <div className="min-h-screen bg-white font-sans text-[#0A0C0F]">
-            <Header />
-
             <main>
                 {/* 1. HERO - Already Updated */}
                 <section className="relative h-[calc(100vh-90px)] min-h-[550px] w-full overflow-hidden bg-[#050910] flex items-center">

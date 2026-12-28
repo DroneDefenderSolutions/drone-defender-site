@@ -1,13 +1,10 @@
 import React from 'react';
-import Header from '../../components/Header';
 import SectionLabel from '../../components/SectionLabel';
 import ContactTrigger from '../../components/ContactTrigger';
 
 export default function AboutPage() {
     return (
         <div className="min-h-screen bg-white font-sans text-slate-900">
-            <Header />
-
             <main>
                 {/* A1: HERO - Institutionally Restrained */}
                 <section className="
