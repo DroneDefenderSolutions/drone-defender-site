@@ -8,7 +8,7 @@ import ContactTrigger from '../../components/ContactTrigger';
 import { redButton } from '../../components/ui';
 import { verifyKey } from './actions';
 
-export default function CapabilityStatementPage() {
+export default function PortfolioPage() {
     const [accessKey, setAccessKey] = useState('');
     const [isAuthorized, setIsAuthorized] = useState(false);
     const [error, setError] = useState(false);
@@ -41,7 +41,7 @@ export default function CapabilityStatementPage() {
                         transition={{ duration: 0.8 }}
                     >
                         <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.1]">
-                            Capability <br /> Statement
+                            Portfolio of <br /> Previous Work
                         </h1>
                         <div className="h-0.5 w-16 bg-[#3B82F6] mb-12" />
 
@@ -111,7 +111,7 @@ export default function CapabilityStatementPage() {
                                         type="submit"
                                         className="group inline-flex min-h-[60px] w-full items-center justify-center gap-3 bg-primary-navy px-10 text-base font-bold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-primary-navy-soft sm:w-auto"
                                     >
-                                        View Statement
+                                        View Portfolio
                                         <svg
                                             className="w-6 h-6 transform transition-transform group-hover:translate-x-1"
                                             fill="none"
@@ -136,7 +136,7 @@ export default function CapabilityStatementPage() {
                                     </svg>
                                 </div>
                                 <h2 className="text-3xl font-bold text-[#0D2C51] mb-4">Access Granted</h2>
-                                <p className="text-lg text-slate-800 mb-10">You have been verified. Click below to view the Capability Statement.</p>
+                                <p className="text-lg text-slate-800 mb-10">You have been verified. Click below to view the Portfolio of Previous Work.</p>
 
                                 <a
                                     href={documentUrl}

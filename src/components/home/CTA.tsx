@@ -16,15 +16,15 @@ export default function CTA() {
                     <span className="text-lg leading-relaxed">A few short questions about your site and what you need.</span>
                     <span className={`${action} bg-white text-red-800`}>Start a conversation <ButtonArrow /></span>
                 </ContactTrigger>
-                <ContactTrigger data-source="Request capability statement" className={`${panel} bg-primary-navy text-white hover:bg-primary-navy-soft`}>
-                    <span className={title}>Our Capability Statement</span>
+                <ContactTrigger data-source="Request portfolio of previous work" className={`${panel} bg-primary-navy text-white hover:bg-primary-navy-soft`}>
+                    <span className={title}>Our Portfolio of Previous Work</span>
                     <span className="text-lg leading-relaxed">Shared on request with qualified partners and agencies.</span>
                     <span className={`${action} border-2 border-white group-hover:bg-white group-hover:text-primary-navy`}>Request a copy <ButtonArrow /></span>
                 </ContactTrigger>
             </div>
             <p className="border-t border-white/25 px-6 py-4 text-center text-base text-white">
                 Already have an access key?{' '}
-                <Link href="/capability-statement" className="font-bold underline underline-offset-4 hover:text-red-200">Open the capability statement</Link>
+                <Link href="/portfolio" className="font-bold underline underline-offset-4 hover:text-red-200">Open the portfolio</Link>
             </p>
         </section>
     );

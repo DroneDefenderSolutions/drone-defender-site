@@ -1,7 +1,7 @@
 import { pageMeta } from '../../lib/seo';
 
 export const metadata = {
-    ...pageMeta('/capability-statement', "Capability Statement", "Access to the Drone Defender capability statement for access key holders."),
+    ...pageMeta('/portfolio', "Portfolio of Previous Work", "Access to the Drone Defender portfolio of previous work for access key holders."),
     robots: { index: false, follow: true },
 };
 
