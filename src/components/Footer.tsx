@@ -12,18 +12,18 @@ export default function Footer() {
                     <span className="text-base font-bold text-white tracking-wide">
                         Drone Defender
                     </span>
-                    <p className="text-xs text-white/40 leading-relaxed font-light">
+                    <p className="text-xs text-white/85 leading-relaxed">
                         © {new Date().getFullYear()} Drone Defender Limited.<br />All rights reserved.
                     </p>
                 </div>
 
                 {/* 2. Middle - Links (2x2 Grid) */}
-                <div className="grid grid-cols-2 gap-x-16 gap-y-2 md:gap-y-3 md:w-1/3 text-sm mb-4 md:mb-0">
+                <div className="grid grid-cols-2 gap-x-16 md:w-1/3 text-sm mb-4 md:mb-0">
                     {/* Left Column */}
-                    <div className="flex flex-col gap-2 md:gap-3">
+                    <div className="flex flex-col">
                         <Link
                             href="/about"
-                            className="text-white/60 hover:text-white hover:underline transition-all duration-200"
+                            className="flex min-h-[44px] items-center text-white/85 hover:text-white hover:underline transition duration-200"
                             scroll={true}
                             onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
                         >
@@ -31,19 +31,19 @@ export default function Footer() {
                         </Link>
                         <Link
                             href="/sectors"
-                            className="text-white/60 hover:text-white hover:underline transition-all duration-200"
+                            className="flex min-h-[44px] items-center text-white/85 hover:text-white hover:underline transition duration-200"
                             scroll={true}
                             onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
                         >
-                            Sectors
+                            Sectors We Serve
                         </Link>
                     </div>
 
                     {/* Right Column */}
-                    <div className="flex flex-col gap-2 md:gap-3">
+                    <div className="flex flex-col">
                         <Link
                             href="/privacy-policy"
-                            className="text-white/60 hover:text-white hover:underline transition-all duration-200"
+                            className="flex min-h-[44px] items-center text-white/85 hover:text-white hover:underline transition duration-200"
                             scroll={true}
                             onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
                         >
@@ -51,7 +51,7 @@ export default function Footer() {
                         </Link>
                         <Link
                             href="/terms-of-service"
-                            className="text-white/60 hover:text-white hover:underline transition-all duration-200"
+                            className="flex min-h-[44px] items-center text-white/85 hover:text-white hover:underline transition duration-200"
                             scroll={true}
                             onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
                         >
@@ -64,7 +64,7 @@ export default function Footer() {
                 <div className="w-full md:w-1/3 flex items-center justify-center mb-4 md:mb-0 md:self-center">
                     <a
                         href="mailto:enquiries@dronedefender.solutions"
-                        className="text-white/60 hover:text-white hover:underline transition-all duration-200 text-sm"
+                        className="text-white/85 hover:text-white hover:underline transition duration-200 text-sm inline-flex min-h-[44px] items-center"
                     >
                         enquiries@dronedefender.solutions
                     </a>
@@ -77,7 +77,7 @@ export default function Footer() {
                         className="
                             group flex items-center justify-center 
                             w-11 h-11 rounded-full border border-white/20 
-                            transition-all duration-300
+                            transition duration-300
                             hover:bg-white hover:border-white
                             active:bg-white active:scale-95
                         "

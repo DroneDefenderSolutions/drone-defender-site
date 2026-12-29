@@ -35,7 +35,7 @@ export default function Card({ children, className = '', title, description }: C
         <div
             ref={ref}
             className={`
-        relative bg-white p-10 h-full transition-all duration-700 ease-out group
+        relative bg-white p-10 h-full transition duration-700 ease-out group
         border-t-2 border-primary-navy
         shadow-md hover:shadow-xl hover:-translate-y-2
         ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}

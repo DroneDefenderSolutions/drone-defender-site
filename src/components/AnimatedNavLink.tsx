@@ -108,10 +108,14 @@ export default function AnimatedNavLink({ href, label }: AnimatedNavLinkProps) {
             onClick={handleScrollTop}
         >
             {/* Nav Label Container */}
-            <span className="relative flex items-center text-2xl font-bold tracking-wide text-white">
-                {/* Render individual letters with layout stability */}
+            <span className="relative flex items-center text-2xl font-bold tracking-wide text-white [transform:translateZ(0)]">
+                {/* Each letter turns red just after the one before it; on mouse-out they all clear at once */}
                 {label.split('').map((originalChar, i) => (
-                    <span key={i} className="relative inline-block text-center whitespace-pre">
+                    <span
+                        key={i}
+                        className={`relative inline-block text-center whitespace-pre transition-colors duration-150 motion-reduce:transition-none ${isHovered ? 'text-red-600' : 'text-white'}`}
+                        style={{ transitionDelay: isHovered ? `${i * 55}ms` : '0ms' }}
+                    >
                         {/* Invisible original char defines the width */}
                         <span className="opacity-0">{originalChar}</span>
 
@@ -128,8 +132,8 @@ export default function AnimatedNavLink({ href, label }: AnimatedNavLinkProps) {
                 className={`
                     absolute top-1/2 -translate-y-1/2 
                     left-full ml-1
-                    text-white/80 text-xl font-light
-                    transition-all duration-300 ease-out
+                    text-white text-xl
+                    transition duration-300 ease-out
                     ${isHovered ? 'opacity-100 translate-x-1' : 'opacity-0 -translate-x-2 pointer-events-none'}
                 `}
                 aria-hidden="true"

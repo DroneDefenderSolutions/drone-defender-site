@@ -5,6 +5,8 @@
 :root {
   --background: #ffffff;
   --foreground: #111827;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
 }
 
 body {
@@ -105,4 +107,91 @@ html {
   a {
     min-height: 44px;
   }
+}
+
+/* Keyboard users can always see where they are */
+:focus-visible {
+  outline: 2px solid #3B82F6;
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: #ffffff;
+  color: #12345A;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Jump links are not hidden under the fixed header */
+[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Buttons give a small press response */
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-shake,
+  .animate-fade-in-up {
+    animation: none;
+  }
+
+  button:not(:disabled):active {
+    scale: 1;
+  }
+}
+
+/* Main action buttons: solid red at rest; on hover or keyboard focus white sweeps across from the left */
+.btn-engage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid #b91c1c;
+  background: #b91c1c;
+  color: #fff;
+  transition: color 250ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.btn-engage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-out);
+}
+.btn-engage:focus-visible { color: #991b1b; }
+.btn-engage:focus-visible::before { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-engage:hover { color: #991b1b; }
+  .btn-engage:hover::before { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-engage, .btn-engage::before { transition: none; }
 }

@@ -12,7 +12,7 @@ interface EnquiryFormProps {
     onClose: () => void;
 }
 
-const NEEDS = ['Consultancy', 'Training', 'Consultancy & Training', 'Something Else'];
+const NEEDS = ['Consultancy', 'Training', 'Both', 'Something Else'];
 
 const SITES = [
     'Critical Infrastructure',
@@ -33,7 +33,7 @@ const inputClass =
     'w-full p-3 bg-soft-steel/30 border border-line-grey rounded text-text-body focus:border-primary-navy focus:outline-none transition-colors';
 const labelClass = 'block text-sm font-medium text-primary-navy mb-2';
 const primaryButtonClass =
-    'px-8 py-3 min-h-[44px] bg-primary-navy text-white font-bold uppercase tracking-wider rounded shadow hover:bg-red-600 transition-all duration-300';
+    'px-8 py-3 min-h-[44px] bg-primary-navy text-white font-bold uppercase tracking-wider rounded shadow hover:bg-red-600 transition duration-300';
 const backButtonClass = 'min-h-[44px] px-2 text-sm text-text-muted hover:text-primary-navy transition-colors';
 
 const stepMotion = {
@@ -73,16 +73,22 @@ export default function EnquiryForm({ page, source, onClose }: EnquiryFormProps)
         setStep(next);
     };
 
+    // Show the error and put the cursor in the field that needs fixing
+    const fail = (text: string, fieldId: string) => {
+        setError(text);
+        document.getElementById(fieldId)?.focus();
+    };
+
     const handleDetails = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!name.trim()) return setError('Please enter your name.');
-        if (!EMAIL_REGEX.test(email.trim())) return setError('Please enter a valid email address.');
+        if (!name.trim()) return fail('Please enter your name.', 'enquiry-name');
+        if (!EMAIL_REGEX.test(email.trim())) return fail('Please enter a valid email address.', 'enquiry-email');
         goTo(3);
     };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!message.trim()) return setError('Please add a short message.');
+        if (!message.trim()) return fail('Please add a short message.', 'enquiry-message');
         setError('');
 
         const subject = `${urgent ? '[URGENT] ' : ''}Website enquiry: ${need} - ${name.trim()}`;
@@ -137,7 +143,7 @@ export default function EnquiryForm({ page, source, onClose }: EnquiryFormProps)
                 {[1, 2, 3].map((n) => (
                     <span
                         key={n}
-                        className={`h-1 rounded-full transition-all duration-300 ${n === step ? 'w-10 bg-primary-navy' : 'w-5 bg-line-grey'}`}
+                        className={`h-1 rounded-full transition duration-300 ${n === step ? 'w-10 bg-primary-navy' : 'w-5 bg-line-grey'}`}
                     />
                 ))}
             </div>
@@ -173,7 +179,7 @@ export default function EnquiryForm({ page, source, onClose }: EnquiryFormProps)
                         </div>
                         <div>
                             <label htmlFor="enquiry-email" className={labelClass}>Your work email</label>
-                            <input id="enquiry-email" type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+                            <input id="enquiry-email" type="email" autoComplete="email" spellCheck={false} placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
                         </div>
                         <div>
                             <label htmlFor="enquiry-phone" className={labelClass}>Phone (optional)</label>
@@ -211,7 +217,7 @@ export default function EnquiryForm({ page, source, onClose }: EnquiryFormProps)
                                 id="enquiry-message"
                                 rows={4}
                                 maxLength={MESSAGE_MAX}
-                                placeholder="I am reaching out because..."
+                                placeholder="I am reaching out because…"
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
                                 className={`${inputClass} resize-none`}

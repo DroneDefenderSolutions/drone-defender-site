@@ -1,0 +1,16 @@
+# Drone Defender
+
+> Independent, vendor-neutral counter-UAS (counter-drone) consultancy and specialist training for high-risk environments. Drone Defender does not sell hardware and takes no commissions.
+
+Principal Consultant: Mark Cameron CGCI, formerly of UK policing specialist operations.
+Contact: enquiries@dronedefender.solutions
+
+## Services
+- [Consultancy](https://www.dronedefender.solutions/consultancy): operational risk assessments, counter-UAS strategy, policy support, technology selection, integration oversight, incident response planning.
+- [Training](https://www.dronedefender.solutions/training): operator training, on-site instruction, table top scenarios, law enforcement modules, executive briefings, estate security. Delivered in partnership with BLD, only to appropriate organisations and individuals operating within lawful authority.
+
+## Sectors
+- [Sectors We Serve](https://www.dronedefender.solutions/sectors): critical infrastructure, correctional facilities, police and law enforcement, private estates, airports and FBOs, corporate security.
+
+## More
+- [About](https://www.dronedefender.solutions/about): background, principles and operating approach.

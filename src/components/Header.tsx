@@ -1,8 +1,9 @@
 'use client';
 
+import { ButtonArrow } from './ui';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import AnimatedNavLink from './AnimatedNavLink';
 import EnquiryForm from './EnquiryForm';
@@ -14,6 +15,39 @@ export default function Header() {
     const [contactSource, setContactSource] = useState('Enquire');
 
     const pathname = usePathname();
+    const dialogRef = useRef<HTMLDivElement>(null);
+
+    // While the enquiry pop-up is open: move focus into it, keep Tab inside, lock the page,
+    // and hand focus back to the button that opened it on close
+    useEffect(() => {
+        if (!isContactOpen) return;
+        const opener = document.activeElement as HTMLElement | null;
+        const dialog = dialogRef.current;
+        const overflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        dialog?.focus();
+
+        const trap = (e: KeyboardEvent) => {
+            if (e.key !== 'Tab' || !dialog) return;
+            const items = dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, textarea');
+            const first = items[0];
+            const last = items[items.length - 1];
+            const outside = !dialog.contains(document.activeElement) || document.activeElement === dialog;
+            if (e.shiftKey && (outside || document.activeElement === first)) {
+                e.preventDefault();
+                last?.focus();
+            } else if (!e.shiftKey && (outside || document.activeElement === last)) {
+                e.preventDefault();
+                first?.focus();
+            }
+        };
+        window.addEventListener('keydown', trap);
+        return () => {
+            window.removeEventListener('keydown', trap);
+            document.body.style.overflow = overflow;
+            opener?.focus();
+        };
+    }, [isContactOpen]);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -56,7 +90,7 @@ export default function Header() {
     return (
         <>
             <header
-                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-primary-navy shadow-lg py-0' : 'bg-primary-navy py-0'
+                className={`fixed top-0 left-0 right-0 z-50 transition duration-300 ${scrolled ? 'bg-primary-navy shadow-lg py-0' : 'bg-primary-navy py-0'
                     }`}
                 style={{ height: '90px' }}
             >
@@ -75,7 +109,7 @@ export default function Header() {
                             alt="Drone Defender"
                             width={350}
                             height={105}
-                            className="h-[50px] sm:h-[65px] lg:h-[80px] w-auto transition-all"
+                            className="h-[50px] sm:h-[65px] lg:h-[80px] w-auto transition"
                             priority
                         />
                     </Link>
@@ -95,21 +129,9 @@ export default function Header() {
                     <div className="hidden lg:flex items-center gap-4 z-10">
                         <button
                             onClick={handleEnquireClick}
-                            className="
-                                px-8 py-3 
-                                bg-white 
-                                text-primary-navy 
-                                border border-primary-navy
-                                text-base font-bold uppercase tracking-wider 
-                                rounded-sm
-                                transition-all duration-300 
-                                hover:bg-red-600 
-                                hover:text-white 
-                                hover:border-red-600
-                                hover:shadow-lg
-                            "
+                            className="btn-engage group flex items-center gap-2 px-8 py-3 text-base font-bold uppercase tracking-wider active:scale-[0.98]"
                         >
-                            Enquire
+                            Enquire <ButtonArrow />
                         </button>
                     </div>
 
@@ -118,6 +140,7 @@ export default function Header() {
                         className="lg:hidden text-white p-2 z-50 min-h-[44px] min-w-[44px] flex items-center justify-center"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         aria-label="Toggle Menu"
+                        aria-expanded={isMenuOpen}
                     >
                         <div className="space-y-1.5 w-6">
                             <span className={`block w-6 h-0.5 bg-white transition-transform duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
@@ -130,7 +153,7 @@ export default function Header() {
 
             {/* Mobile Menu Overlay */}
             <div
-                className={`fixed inset-0 bg-[#050910] z-40 transition-all duration-500 lg:hidden ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                className={`fixed inset-0 bg-[#050910] z-40 transition-[opacity,visibility] duration-300 lg:hidden ${isMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'
                     }`}
             >
                 <div className="flex flex-col items-center justify-center h-full gap-12 text-center p-6">
@@ -138,7 +161,7 @@ export default function Header() {
                         <Link
                             key={item.href}
                             href={item.href}
-                            className="text-white text-3xl font-bold uppercase tracking-[0.2em] transform transition-all active:scale-95"
+                            className="text-white text-3xl font-bold uppercase tracking-[0.2em] transform transition active:scale-95"
                             onClick={() => setIsMenuOpen(false)}
                         >
                             {item.name}
@@ -149,7 +172,7 @@ export default function Header() {
                             handleEnquireClick(e);
                             setIsMenuOpen(false);
                         }}
-                        className="px-12 py-4 bg-white text-primary-navy text-xl font-bold uppercase tracking-wider rounded-sm transition-all active:scale-95"
+                        className="btn-engage px-12 py-4 text-xl font-bold uppercase tracking-wider active:scale-95"
                     >
                         Enquire
                     </button>
@@ -163,7 +186,7 @@ export default function Header() {
                         className="absolute inset-0 bg-deep-background/90 backdrop-blur-sm transition-opacity"
                         onClick={closeOverlay}
                     />
-                    <div role="dialog" aria-modal="true" aria-label="Enquiry form" className="relative w-full max-w-2xl bg-white rounded-lg shadow-2xl p-8 md:p-12 m-4 animate-fade-in-up overflow-y-auto max-h-[90vh]">
+                    <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Enquiry form" className="focus:outline-none overscroll-contain relative w-full max-w-2xl bg-white rounded-lg shadow-2xl p-8 md:p-12 m-4 animate-fade-in-up overflow-y-auto max-h-[90vh]">
                         <button
                             onClick={closeOverlay}
                             aria-label="Close"

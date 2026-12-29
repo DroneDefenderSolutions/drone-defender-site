@@ -19,7 +19,7 @@ export default function LoadingScreen() {
         const timer = setTimeout(() => {
             setIsLoading(false);
             sessionStorage.setItem('dd_intro_seen', 'true');
-        }, 2500);
+        }, 1200);
 
         return () => clearTimeout(timer);
     }, []);
@@ -34,7 +34,7 @@ export default function LoadingScreen() {
                     animate={{ opacity: 1 }}
                     // When leaving (isLoading becomes false), we fade out
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }} // "Snap fade"
+                    transition={{ duration: 0.3, ease: "easeOut" }}
                     className="fixed inset-0 z-[100] bg-primary-navy flex items-center justify-center"
                 >
                     <div className="relative w-[600px] h-auto aspect-[3.33]">
@@ -43,8 +43,7 @@ export default function LoadingScreen() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{
-                                // Fades into full brightness over 2.0s (80% of total duration)
-                                duration: 2.0,
+                                duration: 0.8,
                                 ease: "easeOut"
                             }}
                             className="w-full h-full relative"

@@ -5,21 +5,27 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import ContactTrigger from '../../components/ContactTrigger';
+import { redButton } from '../../components/ui';
+import { verifyKey } from './actions';
 
 export default function CapabilityStatementPage() {
     const [accessKey, setAccessKey] = useState('');
     const [isAuthorized, setIsAuthorized] = useState(false);
     const [error, setError] = useState(false);
 
-    const handleVerify = (e: React.FormEvent) => {
+    const [documentUrl, setDocumentUrl] = useState('');
+
+    // The key is checked on the server, so it is never sent to the browser
+    const handleVerify = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (accessKey === 'Colin26') {
+        const url = await verifyKey(accessKey).catch(() => null);
+        if (url) {
+            setDocumentUrl(url);
             setIsAuthorized(true);
             setError(false);
         } else {
             setError(true);
-            // Shake effect or feedback
-            setTimeout(() => setError(false), 1000);
+            setTimeout(() => setError(false), 2500);
         }
     };
 
@@ -39,22 +45,16 @@ export default function CapabilityStatementPage() {
                         </h1>
                         <div className="h-0.5 w-16 bg-[#3B82F6] mb-12" />
 
-                        <p className="text-slate-400 text-[11px] font-light leading-relaxed mb-8 uppercase tracking-wider">
+                        <p className="text-slate-100 text-base leading-relaxed mb-8">
                             This document contains sensitive operational methodology and proprietary governance frameworks. It is reserved for qualified partners and governmental agencies.
                         </p>
 
-                        <p className="text-slate-500 text-base mb-12 italic">
+                        <p className="text-slate-200 text-base mb-12">
                             If you require access and do not have a key, please contact us directly.
                         </p>
 
                         <ContactTrigger
-                            className="
-                                inline-block px-10 py-4 
-                                bg-white/5 border border-white/20 
-                                text-white text-sm font-bold tracking-widest uppercase
-                                hover:bg-white hover:text-[#050910]
-                                transition-all duration-300
-                            "
+                            className={redButton}
                         >
                             Request Access
                         </ContactTrigger>
@@ -78,11 +78,11 @@ export default function CapabilityStatementPage() {
                                 exit={{ opacity: 0, x: -20 }}
                                 transition={{ duration: 0.5 }}
                             >
-                                <span className="block text-[#0D2C51] text-xs font-bold tracking-[0.2em] uppercase mb-12">
+                                <span className="block text-[#0D2C51] text-base font-bold tracking-wide uppercase mb-12">
                                     Private Access Barrier
                                 </span>
 
-                                <h2 className="text-2xl font-bold text-[#0D2C51] mb-2 uppercase tracking-tight">
+                                <h2 className="text-3xl font-extrabold text-[#0D2C51] mb-2 uppercase tracking-tight">
                                     Enter Access Key
                                 </h2>
 
@@ -95,25 +95,21 @@ export default function CapabilityStatementPage() {
                                             placeholder="Key"
                                             className={`
                                                 w-full bg-transparent border-b-2 py-4 text-xl
-                                                placeholder:text-slate-300 focus:outline-none transition-all duration-300
+                                                placeholder:text-slate-500 focus:outline-none transition duration-300
                                                 text-[#0D2C51]
-                                                ${error ? 'border-red-500 animate-shake' : 'border-slate-200 focus:border-[#3B82F6]'}
+                                                ${error ? 'border-red-500 animate-shake' : 'border-slate-500 focus:border-blue-700'}
                                             `}
                                         />
                                         {error && (
                                             <span className="absolute left-0 -bottom-6 text-xs text-red-500 font-bold uppercase tracking-wider">
-                                                Invalid key—Verification failed.
+                                                Invalid key. Verification failed.
                                             </span>
                                         )}
                                     </div>
 
                                     <button
                                         type="submit"
-                                        className="
-                                            group flex items-center gap-4
-                                            text-[#0D2C51] text-lg font-bold 
-                                            transition-all duration-300 hover:gap-6
-                                        "
+                                        className="group inline-flex min-h-[60px] w-full items-center justify-center gap-3 bg-primary-navy px-10 text-base font-bold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-primary-navy-soft sm:w-auto"
                                     >
                                         View Statement
                                         <svg
@@ -140,16 +136,16 @@ export default function CapabilityStatementPage() {
                                     </svg>
                                 </div>
                                 <h2 className="text-3xl font-bold text-[#0D2C51] mb-4">Access Granted</h2>
-                                <p className="text-slate-600 mb-10">You have been verified. Click below to view the Capability Statement.</p>
+                                <p className="text-lg text-slate-800 mb-10">You have been verified. Click below to view the Capability Statement.</p>
 
                                 <a
-                                    href="/documents/capability-statement.pdf" // Placeholder or actual path
+                                    href={documentUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="
                                         inline-block px-12 py-5 bg-[#0D2C51] text-white 
                                         text-lg font-bold uppercase tracking-wider
-                                        hover:bg-red-600 transition-all duration-300
+                                        hover:bg-red-600 transition duration-300
                                         shadow-lg hover:shadow-xl
                                     "
                                 >

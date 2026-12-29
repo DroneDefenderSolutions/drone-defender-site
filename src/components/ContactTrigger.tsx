@@ -10,7 +10,7 @@ export default function ContactTrigger({ className, children, onClick, ...props 
     return (
         <button
             onClick={(e) => {
-                window.dispatchEvent(new CustomEvent('open-contact-modal', { detail: e.currentTarget.textContent?.trim() }));
+                window.dispatchEvent(new CustomEvent('open-contact-modal', { detail: e.currentTarget.dataset.source ?? e.currentTarget.textContent?.trim() }));
                 if (onClick) onClick(e);
             }}
             className={className}
